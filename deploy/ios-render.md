@@ -87,6 +87,31 @@ no users, votes, or provider messages. Production and simulator configurations
 also produce matching local/cloud-equivalent fingerprints; release backend
 guards reject loopback and other overrides.
 
+## TestFlight upload
+
+On November 28, 2026, the existing signed production build `1.0.0 (1.0.12)` was
+uploaded to App Store Connect app `6740153201` through the existing Expo project
+and its stored submission credentials. [EAS submission](https://expo.dev/accounts/collectsoftware/projects/everybody-polls/submissions/53cf8eef-4db0-4301-9a6c-b5db41a00b79)
+finished successfully at `2026-11-28T07:53:45.278Z`. The submission used exact build
+ID `45f6aef3-39d9-4d70-b1d2-3ce0a0d85521`, rather than creating another binary.
+`eas.json` now pins the non-secret App Store app ID and bundle identifier for
+repeatable non-interactive submissions.
+
+Apple completed processing: `VALID`, with internal TestFlight state
+`IN_BETA_TESTING`, verified at `2026-11-28T08:00:30Z`. The build is available for
+internal testing in [App Store Connect](https://appstoreconnect.apple.com/apps/6740153201/testflight/ios).
+External state is `READY_FOR_BETA_SUBMISSION`; no external beta review or public
+App Store review/release was submitted.
+
+The build initially required its encryption declaration. A review found OS-backed
+HTTPS/authentication, CommonCrypto hashes, secure random generation, and platform
+signature checks, with no custom encryption feature. Apple’s documented
+OS-provided encryption category requires no documentation. The exact build’s
+`usesNonExemptEncryption=false` declaration was saved and reread; app configuration
+now includes the same declaration for future builds. Credentials remained in
+memory. See [Apple’s encryption documentation table](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption)
+and the sanitized record under `release` in [expo-ios.json](expo-ios.json).
+
 ## Current app flow archives
 
 The signed [iOS build 1.0.12](https://expo.dev/accounts/collectsoftware/projects/everybody-polls/builds/45f6aef3-39d9-4d70-b1d2-3ce0a0d85521)
@@ -95,7 +120,8 @@ finished successfully on November 2, 2026 (local time), from source
 `fa3f61d14f4aa6472eda86a1595e51228a4b6414`. Both use runtime
 `4552604ec675f0cd2cf12f262b242d01162e48ba`, the existing SDK 54/Xcode 26 setup,
 and the Render backend. The simulator's native bundle version remains `1.0.0`;
-EAS reports the paired remote build as `1.0.12`. No App Store submission was made.
+EAS reports the paired remote build as `1.0.12`. At build completion it had not
+yet been uploaded; the later TestFlight upload is recorded above.
 
 These archives include authenticated account deletion, deliberate notification
 opt-in, protected/recoverable prediction states and deadlines, actual map labels,
@@ -154,8 +180,8 @@ requests for positive and empty historical results returned HTTP 200, alongside
 sample/navigation/mobile-layout checks. Practice poll choices are illustrative
 and submit no real responses.
 
-Apple's app record remains `PREPARE_FOR_SUBMISSION`, with an internal TestFlight
-group and no public link. The website therefore shows an iOS preparation status.
+The new build is active in internal TestFlight testing. No public TestFlight
+join link was created; the website continues to show its iOS preparation status.
 Real-device Apple/OAuth login, update delivery, and push
 subscription/delivery must be verified before announcing a release. Signups remain
 disabled; other provider callbacks, Discord, email delivery, current poll content,

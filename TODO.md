@@ -1,6 +1,6 @@
 # Everybody Polls todo
 
-Updated November 2, 2026. The Render backend is running and the original data is
+Updated November 28, 2026. The Render backend is running and the original data is
 restored. Remaining work covers provider setup, client cutover, and release
 verification. Deployment details are in [server/README.md](server/README.md);
 recovery evidence is in [deploy/hook-recovery.md](deploy/hook-recovery.md) and
@@ -42,6 +42,15 @@ recovery evidence is in [deploy/hook-recovery.md](deploy/hook-recovery.md) and
 - [x] Complete signed iOS build `1.0.12` and its matching simulator archive from
   source `fa3f61d`, including the account/notification/poll-flow fixes. Both
   succeeded on SDK 54/Xcode 26; [deploy/ios-render.md](deploy/ios-render.md).
+- [x] Upload signed build `1.0.0 (1.0.12)` to the existing App Store Connect
+  app `6740153201`. EAS submission `53cf8eef-4db0-4301-9a6c-b5db41a00b79`
+  finished successfully on November 28. Apple ingestion/processing is tracked in
+  [deploy/expo-ios.json](deploy/expo-ios.json); no public App Store review/release
+  was requested.
+- [x] Confirm Apple processing and internal TestFlight availability. Build
+  `1.0.12` is `VALID` / `IN_BETA_TESTING` as of November 28, 08:00 UTC.
+  The OS-provided encryption exemption is recorded for this build and in app
+  configuration for future builds; external beta review remains unsubmitted.
 - [x] Install the matching updated simulator archive while preserving app data.
   Verify the new embedded update launches, no-active-poll home/historical card,
   and denied notifications without an automatic prompt. The initial cutover

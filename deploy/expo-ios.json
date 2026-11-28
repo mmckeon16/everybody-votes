@@ -70,9 +70,33 @@
     "renderBrowserVerificationPassed": true
   },
   "release": {
-    "submitted": false,
+    "submitted": true,
     "realDeviceSignInTested": false,
-    "publicTestFlightLink": null
+    "publicTestFlightLink": null,
+    "uploadedToAppStoreConnect": true,
+    "submittedForAppReview": false,
+    "submission": {
+      "id": "53cf8eef-4db0-4301-9a6c-b5db41a00b79",
+      "status": "FINISHED",
+      "completedAt": "2026-11-28T07:53:45.278Z",
+      "buildId": "45f6aef3-39d9-4d70-b1d2-3ce0a0d85521",
+      "ascAppId": "6740153201",
+      "version": "1.0.0",
+      "buildNumber": "1.0.12",
+      "dashboardUrl": "https://expo.dev/accounts/collectsoftware/projects/everybody-polls/submissions/53cf8eef-4db0-4301-9a6c-b5db41a00b79"
+    },
+    "appleProcessing": {
+      "checkedAt": "2026-11-28T08:00:30.803Z",
+      "state": "VALID",
+      "buildFound": true,
+      "appleBuildId": "fc55142f-c80b-469a-8a2c-9c84a86d01d9",
+      "internalState": "IN_BETA_TESTING",
+      "externalState": "READY_FOR_BETA_SUBMISSION",
+      "uploadedDate": "2026-11-27T23:54:32-08:00",
+      "usesNonExemptEncryption": false
+    },
+    "internalTestFlightAvailable": true,
+    "testFlightUrl": "https://appstoreconnect.apple.com/apps/6740153201/testflight/ios"
   },
   "localVerification": {
     "typescript": true,

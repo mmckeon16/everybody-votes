@@ -42,6 +42,7 @@ export default {
       appleTeamId: 'KF8643NB33',
       buildNumber: '1.0.0',
       usesAppleSignIn: true,
+      config: { usesNonExemptEncryption: false },
     },
     android: {
       package: 'com.everybody.polls',
