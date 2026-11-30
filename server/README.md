@@ -201,8 +201,8 @@ the cron service directly and needs no public privileged endpoint.
 Unpublished polls use `is_draft=true` with no start/end dates. Drafts are excluded
 from public question/history/results endpoints and cannot become active, even
 when the scheduled worker runs. Existing recovered polls remain published and
-inactive. Keep the first new poll in draft until provider login, database
-retention, and the launch schedule are ready.
+inactive. Confirm database retention and the approved voting schedule before
+publishing.
 
 The operator tool uses a trusted server-side `DATABASE_URL`; it has no public
 creation/publishing endpoint. After applying migrations, create a draft with a
@@ -224,6 +224,31 @@ send messages; do not use production publishing as a notification test. The
 operator and scheduled worker share a transaction advisory lock. Publishing
 rejects overlap with open or scheduled voting windows; one poll can start exactly when another ends. A published
 poll cannot be republished through this tool.
+
+For an approved batch, `schedulePollCalendar(pool, entries)` in
+`poll-calendar.mjs` validates the complete chronological, contiguous UTC calendar
+and applies it in one transaction under the same rotation lock. It preserves a
+matching draft's option IDs, rejects conflicting open/future voting windows,
+and rotates once after all rows are ready. An exact retry of already published
+IDs/content/windows is read-only, including after an earlier window expires;
+it does not duplicate activation events or modify votes.
+
+With the trusted `DATABASE_URL` supplied privately, run the batch CLI from this
+directory; it accepts one manifest file containing `entries` and prints only the
+sanitized publication result:
+
+```sh
+node schedule-calendar.mjs ../deploy/community-calendar-2026-11.json
+```
+
+The November/December 2026 calendar is saved in
+[`deploy/community-calendar-2026-11.json`](../deploy/community-calendar-2026-11.json),
+with a [readable schedule](../deploy/community-calendar-2026-11.md). Its status
+records whether it has actually been published. A prepared calendar deliberately
+has a null first opening timestamp: choose and persist that UTC timestamp once
+at publication, then preserve the full manifest on retries. Fixed later windows
+open at noon Eastern on Monday, Wednesday and Friday. The operator rejects an
+unpublished window that has already ended instead of silently changing dates.
 
 ## Local verification
 

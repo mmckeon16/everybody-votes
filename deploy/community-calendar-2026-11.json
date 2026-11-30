@@ -1,0 +1,129 @@
+{
+  "status": "prepared-unpublished",
+  "preparedAt": "2026-11-30T08:23:17.552Z",
+  "timezone": "America/New_York",
+  "cadence": "Monday, Wednesday and Friday at noon; first opens on successful publication",
+  "databaseId": "dpg-dbjnpkajnfac738ieojg-a",
+  "entries": [
+    {
+      "id": "c7d112d0-3e20-4e44-8da6-5be82714899a",
+      "text": "A free day: beach or mountains?",
+      "options": [
+        "Beach",
+        "Mountains"
+      ],
+      "startDate": null,
+      "endDate": "2026-12-02T17:00:00.000Z"
+    },
+    {
+      "id": "3f86f6d9-b000-4f3b-8906-2ad0e66f839e",
+      "text": "Your go-to snack: sweet or salty?",
+      "options": [
+        "Sweet",
+        "Salty"
+      ],
+      "startDate": "2026-12-02T17:00:00.000Z",
+      "endDate": "2026-12-04T17:00:00.000Z"
+    },
+    {
+      "id": "9a56ca59-79da-4857-83b3-1d601d28922b",
+      "text": "Movie night: comedy or adventure?",
+      "options": [
+        "Comedy",
+        "Adventure"
+      ],
+      "startDate": "2026-12-04T17:00:00.000Z",
+      "endDate": "2026-12-07T17:00:00.000Z"
+    },
+    {
+      "id": "f200a037-e591-4879-98c0-2b9e7ae461dc",
+      "text": "Game night: cards or board games?",
+      "options": [
+        "Cards",
+        "Board games"
+      ],
+      "startDate": "2026-12-07T17:00:00.000Z",
+      "endDate": "2026-12-09T17:00:00.000Z"
+    },
+    {
+      "id": "1130e714-2e7a-4a43-bce4-89406db43bcb",
+      "text": "A great view: city lights or starry skies?",
+      "options": [
+        "City lights",
+        "Starry skies"
+      ],
+      "startDate": "2026-12-09T17:00:00.000Z",
+      "endDate": "2026-12-11T17:00:00.000Z"
+    },
+    {
+      "id": "3e845125-e35f-44bd-b78d-a59d4bb11701",
+      "text": "Pick a superpower: flying or teleportation?",
+      "options": [
+        "Flying",
+        "Teleportation"
+      ],
+      "startDate": "2026-12-11T17:00:00.000Z",
+      "endDate": "2026-12-14T17:00:00.000Z"
+    },
+    {
+      "id": "bb6e0fd9-d115-43d1-8832-d0f32638bf7d",
+      "text": "Music time: headphones or speakers?",
+      "options": [
+        "Headphones",
+        "Speakers"
+      ],
+      "startDate": "2026-12-14T17:00:00.000Z",
+      "endDate": "2026-12-16T17:00:00.000Z"
+    },
+    {
+      "id": "1c2c380d-ab2f-40e7-9522-927cd95015e1",
+      "text": "A comfy spot: couch or hammock?",
+      "options": [
+        "Couch",
+        "Hammock"
+      ],
+      "startDate": "2026-12-16T17:00:00.000Z",
+      "endDate": "2026-12-18T17:00:00.000Z"
+    },
+    {
+      "id": "d677a6ea-df80-4f87-a473-717aa16d52db",
+      "text": "Puzzle time: word games or jigsaws?",
+      "options": [
+        "Word games",
+        "Jigsaws"
+      ],
+      "startDate": "2026-12-18T17:00:00.000Z",
+      "endDate": "2026-12-21T17:00:00.000Z"
+    },
+    {
+      "id": "9549aff6-25d4-48ac-8aa2-5b95994bacfd",
+      "text": "Your next adventure: outer space or deep sea?",
+      "options": [
+        "Outer space",
+        "Deep sea"
+      ],
+      "startDate": "2026-12-21T17:00:00.000Z",
+      "endDate": "2026-12-23T17:00:00.000Z"
+    },
+    {
+      "id": "46f6d9ca-3d73-459e-aa09-11db7d279a76",
+      "text": "A song you love: sing along or dance along?",
+      "options": [
+        "Sing along",
+        "Dance along"
+      ],
+      "startDate": "2026-12-23T17:00:00.000Z",
+      "endDate": "2026-12-25T17:00:00.000Z"
+    },
+    {
+      "id": "c2fe1493-5c1f-4a88-9e3f-019132abcf3f",
+      "text": "Your dream sidekick: robot or dragon?",
+      "options": [
+        "Robot",
+        "Dragon"
+      ],
+      "startDate": "2026-12-25T17:00:00.000Z",
+      "endDate": "2026-12-28T17:00:00.000Z"
+    }
+  ]
+}

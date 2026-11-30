@@ -85,10 +85,21 @@ recovery evidence is in [deploy/hook-recovery.md](deploy/hook-recovery.md) and
   from the public API/rotation, and queues no notifications. The 13 recovered
   polls and all original responses remain unchanged. Evidence:
   [deploy/community-poll.json](deploy/community-poll.json).
-- [ ] Publish that draft with approved opening/closing dates after provider
-  login, database retention, and device/release checks are ready. The operator
-  tool rejects conflicting open/future voting windows; publishing can notify
-  the production push audience.
+- [x] Prepare the authorized twelve-poll community calendar for November 30–
+  December 28: first poll opens on publication, followed by Monday/Wednesday/
+  Friday rotations at noon Eastern. Stable IDs and the planned windows are in
+  [deploy/community-calendar-2026-11.json](deploy/community-calendar-2026-11.json);
+  [the readable calendar](deploy/community-calendar-2026-11.md) is explicitly
+  unpublished. The atomic operator preserves the existing draft's choice IDs
+  and safely accepts exact retries; thirteen unit tests and twelve real-stack
+  integration tests pass.
+- [ ] Back up the complete current Render database, upgrade the existing expiring
+  database to the smallest paid plan, and publish that calendar. A fresh Render
+  CLI login is pending because the saved credential and refresh token expired.
+  No calendar rows have been published and no database plan change has been
+  made. Freeze the first opening timestamp once when publishing; keep all IDs
+  and timestamps on retries. Normal activation hooks can notify the production
+  push audience.
 - [x] Run the controlled app/API/Auth flow in a disposable real PostgreSQL/GoTrue
   stack: seven-step profile, vote, home/resume prediction, completion, close,
   reveal, demographic filtering, and actual map labels. A fresh account verifies
